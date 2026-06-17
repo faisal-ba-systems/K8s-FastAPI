@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fastapi-service
+spec:
+  type: NodePort              # Exposes the app on a port on your machine
+  selector:
+    app: fastapi-app          # Must match the label in deployment.yaml
+  ports:
+    - protocol: TCP
+      port: 80                # Port inside the cluster
+      targetPort: 8000        # Port the container listens on
+      nodePort: 30080         # Port on your host machine (access via localhost:30080)
